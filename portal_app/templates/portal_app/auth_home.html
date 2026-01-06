@@ -1,0 +1,62 @@
+{% extends 'portal_app/base.html' %}
+
+{% block content %}
+<style>
+.auth-container {
+    max-width: 400px;
+    margin: 80px auto;
+    text-align: center;
+    border: 1px solid #ddd;
+    padding: 30px;
+    border-radius: 10px;
+}
+button { padding: 10px 20px; margin: 10px; font-size: 16px; cursor: pointer; }
+form { margin-top: 20px; text-align: left; display: none; }
+#signup-form { display: block; }  /* SHOW signup form by default */
+input { width: 100%; padding: 8px; margin: 5px 0; }
+</style>
+
+<div class="auth-container">
+    <h2>Welcome To Job Portal</h2>
+    <button id="show-login">Login</button>
+    <button id="show-signup">Sign Up</button>
+
+    <!-- LOGIN FORM -->
+    <form method="post" action="{% url 'login' %}" id="login-form">
+        {% csrf_token %}
+        <h3>Login</h3>
+        Username: <input type="text" name="username" required><br>
+        Password: <input type="password" name="password" required><br>
+        <button type="submit">Login</button>
+    </form>
+
+    <!-- SIGNUP FORM -->
+    <form method="post" action="{% url 'signup' %}" id="signup-form">
+        {% csrf_token %}
+        <h3>Sign Up</h3>
+        Username: <input type="text" name="username" required><br>
+        Password: <input type="password" name="password" required><br>
+        Confirm Password: <input type="password" name="confirm_password" required><br>
+        <label>
+            <input type="checkbox" name="is_candidate"> I am a Candidate
+        </label><br>
+        <button type="submit">Sign Up</button>
+    </form>
+</div>
+
+<script>
+const loginForm = document.getElementById('login-form');
+const signupForm = document.getElementById('signup-form');
+
+document.getElementById('show-login').onclick = () => {
+    loginForm.style.display = 'block';
+    signupForm.style.display = 'none';
+}
+
+document.getElementById('show-signup').onclick = () => {
+    signupForm.style.display = 'block';
+    loginForm.style.display = 'none';
+}
+
+</script>
+{% endblock %}

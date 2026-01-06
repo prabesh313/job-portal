@@ -1,0 +1,158 @@
+/* ===== Body ===== */
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    margin: 0;
+    padding: 0 15px;
+    color: #eee;
+}
+
+/* ===== Header ===== */
+header {
+    text-align: center;
+    padding: 30px 0;
+    color: #fff;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+}
+
+/* ===== Forms ===== */
+form {
+    background: #2c2a3a;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 480px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+form:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+}
+
+/* ===== Inputs (EXCLUDES CHECKBOXES) ===== */
+input:not([type="checkbox"]),
+select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px 0;
+    border-radius: 8px;
+    border: none;
+    background: #3a3747;
+    color: #fff;
+    font-size: 14px;
+}
+
+/* ===== CHECKBOX FIX (THIS IS THE KEY) ===== */
+input[type="checkbox"] {
+    width: auto;
+    margin: 0 10px 0 0;
+    vertical-align: middle;
+}
+
+/* Align checkbox + text on same line */
+form label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ===== Buttons ===== */
+button {
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(90deg, #2575fc, #6a11cb);
+    transform: translateY(-2px);
+}
+
+/* ===== Candidate & Job Cards ===== */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #3a3747;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.35);
+}
+
+li strong {
+    color: #ab8ace;
+}
+
+/* ===== Section Headers ===== */
+h2, h3 {
+    color: #fff;
+    margin: 20px 0;
+}
+
+/* ===== Action Buttons ===== */
+form button[name="shortlist"] {
+    background: linear-gradient(45deg, #28a745, #7ed957);
+    margin-right: 8px;
+}
+
+form button[name="interview"] {
+    background: linear-gradient(45deg, #ffc107, #ffe58f);
+    margin-right: 8px;
+}
+
+form button[name="reject"] {
+    background: linear-gradient(45deg, #dc3545, #f08080);
+}
+
+form button[name="shortlist"]:hover {
+    background: linear-gradient(45deg, #7ed957, #28a745);
+}
+
+form button[name="interview"]:hover {
+    background: linear-gradient(45deg, #ffe58f, #ffc107);
+}
+
+form button[name="reject"]:hover {
+    background: linear-gradient(45deg, #f08080, #dc3545);
+}
+
+/* ===== Logout Button ===== */
+.logout-btn-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 40px;
+}
+
+/* ===== Responsive ===== */
+@media screen and (max-width: 768px) {
+    li, form {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .logout-btn-container {
+        margin-top: 30px;
+    }
+}
+
+

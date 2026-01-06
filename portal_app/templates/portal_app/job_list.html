@@ -1,0 +1,122 @@
+{% extends 'portal_app/base.html' %}
+{% load custom_filters %}
+
+{% block content %}
+
+<!-- HEADER -->
+ <h2>Job Dashboard</h2>
+
+
+<!-- ========================= -->
+<!-- ADD JOB (ALWAYS EMPTY) -->
+<!-- ========================= -->
+<h3>Add Job</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    Category:
+    <select name="category" onchange="this.form.submit()">
+        <option value="">-- Select Category --</option>
+        {% for category in categories %}
+            <option value="{{ category.id }}"
+                {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
+                {{ category.name }}
+            </option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    Title: <input type="text" name="title" required><br><br>
+    Organization: <input type="text" name="organization_name" required><br><br>
+    Phone: <input type="text" name="organization_phone" required><br><br>
+    Required Experience: <input type="number" step="0.1" name="required_experience" required><br><br>
+
+    Skills:<br>
+    {% for skill in skills %}
+        <input type="checkbox" name="skills" value="{{ skill.id }}"> {{ skill.name }}<br>
+    {% empty %}
+        (Select category first) <br>
+    {% endfor %}
+    <br>
+
+    <button type="submit">Add Job</button>
+</form>
+
+<hr>
+
+<!-- ========================= -->
+<!-- JOBS + APPLIED CANDIDATES -->
+<!-- ========================= -->
+<ul>
+{% for job in jobs %}
+    <li>
+        <strong>{{ job.title }}</strong><br>
+        {{ job.organization_name }} | {{ job.organization_phone }}<br>
+        Experience Required: {{ job.required_experience }} years<br>
+        Category: {{ job.category.name }}<br>
+
+        Skills:
+        {% for skill in job.required_skills.all %}
+            {{ skill.name }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            None
+        {% endfor %}
+    </li>
+
+    <strong>Applied Candidates:</strong> <br><br>
+    <ul>
+        {% for candidate, score in job_matches|get_item:job.id %}
+            <li>
+                <strong>{{ candidate.name }}</strong> — {{ score|floatformat:2 }}%<br>
+                Phone: {{ candidate.phone }}<br>
+                Experience: {{ candidate.experience }} years<br>
+
+                Skills:
+                {% for skill in candidate.skills.all %}
+                    {{ skill.name }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    None
+                {% endfor %}
+
+                {% with applications|get_item:candidate.id|get_item:job.id as app %}
+                    {% if app %}
+                        <br>Status: {{ app.status }}
+                        {% if app.status == "Interview Scheduled" %}
+                            <br>Message: {{ app.message }}
+                        {% endif %}
+
+                        <form method="post" style="margin-top:6px;">
+                            {% csrf_token %}
+                            <input type="hidden" name="candidate_id" value="{{ candidate.id }}">
+                            <input type="hidden" name="job_id" value="{{ job.id }}">
+
+                            <button name="action" value="shortlist">✔ Shortlist</button>
+                            <input type="text" name="interview_message" placeholder="Message">
+                            <button name="action" value="interview">📅 Interview</button>
+                            <button name="action" value="reject">❌ Reject</button>
+                        </form>
+                    {% endif %}
+                {% endwith %}
+            </li>
+        {% empty %}
+            <li>No applicants yet</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+{% empty %}
+    <li>No jobs posted</li>
+{% endfor %}
+</ul>
+<div class="logout-btn-container">
+    
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</div>
+{% endblock %}
+
+
